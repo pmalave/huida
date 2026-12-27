@@ -69,9 +69,23 @@
   }
 
   function abrir(p) { tabla.hidden = false; if (pausar) pausar(true); mostrar(p); }
-  function volver() {
-    tabla.hidden = true;
-    if (!desdePortada) { canvas.focus(); if (pausar) pausar(false); }
+  function volver() { tabla.hidden = true; seguir(); }
+  // En el móvil se juega en horizontal; en vertical se para y se avisa, salvo que se pida lo contrario.
+  const dedos = matchMedia('(hover:none) and (pointer:coarse)'), depie = matchMedia('(orientation:portrait)');
+  let vertical = false;
+  const torcido = () => dedos.matches && depie.matches && !vertical;
+  function seguir() {
+    if (desdePortada || !tabla.hidden) return;
+    const mal = torcido(); $('girar').hidden = !mal;
+    if (!mal) canvas.focus();
+    if (pausar) pausar(mal);
+  }
+  depie.addEventListener('change', () => { if (torcido() || !$('girar').hidden) seguir(); });
+  $('vertical').addEventListener('click', () => { vertical = true; seguir(); });
+  // Android deja fijar la orientación a pantalla completa; el iPhone no.
+  async function tumbar() {
+    if (!dedos.matches || !screen.orientation?.lock || !document.documentElement.requestFullscreen) return;
+    try { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); await screen.orientation.lock('landscape'); } catch { /* sigue el aviso */ }
   }
 
   $('ficha').addEventListener('submit', async (e) => {
@@ -87,10 +101,10 @@
   $('ver').addEventListener('click', () => abrir(1));
   $('compartir').addEventListener('click', () => {
     const m = leer('marca' + actual, null); if (!m) return;
-    const quien = actual === 1 ? 'una bola gigante' : 'un toro de piedra';
+    const quien = ['una bola gigante', 'un toro de piedra', 'un alienígena'][actual - 1];
     window.open('https://x.com/intent/post?text=' + encodeURIComponent(`He hecho ${cifra(m.puntos)} puntos huyendo de ${quien} en Huida. ¿Me superas?`) + '&url=' + encodeURIComponent(JUEGO), '_blank', 'noopener');
   });
-  jugar.addEventListener('click', () => { desdePortada = false; portada.hidden = true; canvas.focus(); if (pausar) pausar(false); pedir('/jugar', { jugador }).then((d) => contar(d.jugadores)).catch(() => {}); });
+  jugar.addEventListener('click', () => { desdePortada = false; portada.hidden = true; tumbar(); seguir(); pedir('/jugar', { jugador }).then((d) => contar(d.jugadores)).catch(() => {}); });
 
   window.huida = {
     conectar(f) {

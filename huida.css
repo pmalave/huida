@@ -8,6 +8,7 @@ html,body{margin:0;position:fixed;inset:0;overflow:hidden;background:#12100d;ove
 #portada{background:linear-gradient(#12100d66,#12100d22 35%,#12100de6),url(portada.jpg) center/cover #12100d}
 h1{font-size:clamp(72px,20vmin,170px);line-height:.9;margin:0;font-weight:400;text-shadow:0 4px 0 #3a1a08,0 8px 26px #000}
 .lema{margin:0 0 8px;font-size:clamp(20px,5vmin,34px);color:#ffc85c;text-shadow:0 2px 6px #000}
+#jugadores{margin:0;font:800 19px Cifras,serif;color:#fff0c8;text-shadow:0 2px 5px #000}
 .ayuda{margin:0;max-width:34em;font:500 15px/1.4 system-ui,sans-serif;text-shadow:0 1px 4px #000}.ayuda b{color:#ffc85c}
 .teclas{display:none}@media(hover:hover) and (pointer:fine){.teclas{display:block}.tactil{display:none}}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}

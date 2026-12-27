@@ -26,7 +26,8 @@
       throw e.rechazo !== undefined ? e : new Error('Sin conexión con la clasificación. Tu marca sigue guardada aquí.');
     } finally { clearTimeout(reloj); }
   }
-  const pedirFicha = () => pedir('/partida').then((d) => { ficha = d.ficha; }).catch(() => {});
+  const contar = (n) => { if (n > 0) { $('jugadores').textContent = n === 1 ? '1 jugador ya ha huido' : `${cifra(n)} jugadores ya han huido`; $('jugadores').hidden = false; } };
+  const pedirFicha = () => pedir('/partida').then((d) => { ficha = d.ficha; contar(d.jugadores); }).catch(() => {});
   pedirFicha();
 
   // Se guarda aquí la mejor marca y se envía cuando hay nombre.
@@ -89,7 +90,7 @@
     const quien = actual === 1 ? 'una bola gigante' : 'un toro de piedra';
     window.open('https://x.com/intent/post?text=' + encodeURIComponent(`He hecho ${cifra(m.puntos)} puntos huyendo de ${quien} en Huida. ¿Me superas?`) + '&url=' + encodeURIComponent(JUEGO), '_blank', 'noopener');
   });
-  jugar.addEventListener('click', () => { desdePortada = false; portada.hidden = true; canvas.focus(); if (pausar) pausar(false); });
+  jugar.addEventListener('click', () => { desdePortada = false; portada.hidden = true; canvas.focus(); if (pausar) pausar(false); pedir('/jugar', { jugador }).then((d) => contar(d.jugadores)).catch(() => {}); });
 
   window.huida = {
     conectar(f) {

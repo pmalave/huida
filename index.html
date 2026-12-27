@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Huida</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#12100d">
+<meta name="description" content="Un robot explorador, una bola gigante, un toro de piedra y una clasificación. Juega gratis en el navegador.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Huida: ¿hasta dónde llegas?">
+<meta property="og:description" content="Corre, salta y coge monedas con un toro de piedra detrás. Gratis, en el móvil o el ordenador.">
+<meta property="og:url" content="https://pmalave.github.io/huida/">
+<meta property="og:image" content="https://pmalave.github.io/huida/portada.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="index.icon.png">
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<link rel="stylesheet" href="huida.css?v=1798380540">
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas">Tu navegador no puede mostrar el juego.</canvas>
+<main id="portada" class="capa">
+  <h1>Huida</h1>
+  <p class="lema">Corre. No mires atrás.</p>
+  <button id="jugar" class="boton grande" disabled>Cargando…</button>
+  <div class="carga"><i id="barra"></i></div>
+  <p class="ayuda tactil"><b>Arrastra</b> a los lados para moverte, <b>arriba</b> para saltar y <b>abajo</b> para deslizarte</p>
+  <p class="ayuda teclas"><b>A</b> y <b>D</b> para moverte, <b>espacio</b> para saltar y <b>S</b> para deslizarte. También con las flechas</p>
+  <p class="ayuda">Encadena trampas sin chocar para multiplicar los puntos. Saltar en el último momento da más</p>
+  <button id="ver" class="enlace">Ver clasificación</button>
+</main>
+<section id="tabla" class="capa" hidden aria-label="Clasificación">
+  <div class="losa">
+    <h2>Clasificación</h2>
+    <div class="pestanas"><button data-p="1">El templo</button><button data-p="2">El laberinto</button></div>
+    <form id="ficha" hidden>
+      <label for="nombre" id="logro"></label>
+      <div class="fila"><input id="nombre" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" placeholder="Tu nombre"><button class="boton">Apuntarme</button></div>
+      <small>Se publicará el nombre que escribas.</small>
+    </form>
+    <p id="aviso" role="status"></p>
+    <ol id="lista"></ol>
+    <div class="fila pie"><button id="compartir" class="boton">Compartir en X</button><button id="volver" class="boton">Volver</button></div>
+  </div>
+</section>
+<script>const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":34217912,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};</script>
+<script src="index.js"></script>
+<script>window.PESOS={'movil.pck':34217912}</script><script src="huida.js?v=1798380540"></script>
+</body>
+</html>
+

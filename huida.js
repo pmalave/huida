@@ -113,9 +113,17 @@
   if (!gl) { falla('Este navegador no tiene WebGL 2. Prueba con Safari o Chrome actualizados.'); return; }
   const paquete = gl.getExtension('WEBGL_compressed_texture_s3tc') ? 'index.pck' : 'movil.pck';
   gl.getExtension('WEBGL_lose_context')?.loseContext();
+  // La descarga ocupa el 80 % de la barra; montar el juego, el resto.
+  const mover = (f) => { $('barra').style.transform = `scaleX(${f})`; $('corredor').style.transform = `translateX(${f * 100}%)`; };
+  let montando = false;
+  const bajando = (f) => {
+    if (montando) return;
+    if (f < 0.995) { mover(f * 0.8); jugar.textContent = 'Preparando la huida'; return; }
+    montando = true; $('carga').classList.add('montando'); mover(0.97); jugar.textContent = 'Levantando el templo';
+  };
   const peso = { ...GODOT_CONFIG.fileSizes, ...window.PESOS };
   new Engine({ ...GODOT_CONFIG, fileSizes: peso }).startGame({
     mainPack: paquete,
-    onProgress: (a, b) => { if (b > 0) { const p = Math.min(100, Math.round(a / b * 100)); $('barra').style.width = p + '%'; if (jugar.disabled) jugar.textContent = p < 100 ? `Cargando ${p} %` : 'Preparando…'; } },
+    onProgress: (a, b) => { if (b > 0) bajando(Math.min(1, a / b)); },
   }).catch((e) => { console.error(e); falla('Algo ha fallado al cargar. Recarga la página.'); });
 })();

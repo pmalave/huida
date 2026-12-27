@@ -30,6 +30,28 @@
   const pedirFicha = () => pedir('/partida').then((d) => { ficha = d.ficha; contar(d.jugadores); }).catch(() => {});
   pedirFicha();
 
+  // Visitas: cada paso suma uno por navegador y día. No se envía quién es, solo de dónde viene y si es un móvil.
+  // Abrir una vez con ?yo deja de contar ese navegador.
+  const busca = new URLSearchParams(location.search);
+  if (busca.has('yo')) poner('nocontar', true);
+  const SITIOS = { x: /^(t\.co|(.+\.)?(x|twitter)\.com)$/, google: /(^|\.)google\./, github: /(^|\.)github\.com$/, instagram: /(^|\.)instagram\.com$/, facebook: /(^|\.)facebook\.com$/, whatsapp: /(^|\.)whatsapp\.com$/, linkedin: /(^|\.)(linkedin\.com|lnkd\.in)$/, reddit: /(^|\.)reddit\.com$/ };
+  const origen = (() => {
+    if (Object.hasOwn(SITIOS, busca.get('de') || '')) return busca.get('de');
+    let h = ''; try { h = new URL(document.referrer).hostname; } catch { /* sin procedencia */ }
+    if (!h || h === location.hostname) return 'directo';
+    return Object.keys(SITIOS).find((k) => SITIOS[k].test(h)) || 'otro';
+  })();
+  const pasos = new Set();
+  function paso(que) {
+    if (pasos.has(que) || leer('nocontar', false)) return;
+    pasos.add(que);
+    const hoy = new Date().toDateString(), d = leer('dia', {}), hechos = d.hoy === hoy ? d.hechos : [];
+    if (hechos.includes(que)) return;
+    poner('dia', { hoy, hechos: [...hechos, que] });
+    pedir('/visita', { que, de: origen, movil: matchMedia('(hover:none) and (pointer:coarse)').matches }).catch(() => {});
+  }
+  paso('visita');
+
   // Se guarda aquí la mejor marca y se envía cuando hay nombre.
   async function enviar(p) {
     const m = leer('marca' + p, null), nombre = leer('nombre', '');
@@ -102,18 +124,19 @@
   $('compartir').addEventListener('click', () => {
     const m = leer('marca' + actual, null); if (!m) return;
     const quien = ['una bola gigante', 'un toro de piedra', 'un alienígena'][actual - 1];
-    window.open('https://x.com/intent/post?text=' + encodeURIComponent(`He hecho ${cifra(m.puntos)} puntos huyendo de ${quien} en Huida. ¿Me superas?`) + '&url=' + encodeURIComponent(JUEGO), '_blank', 'noopener');
+    window.open('https://x.com/intent/post?text=' + encodeURIComponent(`He hecho ${cifra(m.puntos)} puntos huyendo de ${quien} en Huida. ¿Me superas?`) + '&url=' + encodeURIComponent(JUEGO + '?de=x'), '_blank', 'noopener');
   });
-  jugar.addEventListener('click', () => { desdePortada = false; portada.hidden = true; tumbar(); seguir(); pedir('/jugar', { jugador }).then((d) => contar(d.jugadores)).catch(() => {}); });
+  jugar.addEventListener('click', () => { desdePortada = false; portada.hidden = true; tumbar(); seguir(); paso('juega'); pedir('/jugar', { jugador }).then((d) => contar(d.jugadores)).catch(() => {}); });
 
   window.huida = {
     conectar(f) {
-      pausar = f; f(true);
+      pausar = f; f(true); paso('carga');
       jugar.disabled = false; jugar.textContent = 'Jugar'; document.querySelector('.carga').classList.add('lista');
     },
     abrir,
     record(texto) {
       const m = JSON.parse(texto), antes = leer('marca' + m.pantalla, null);
+      paso('pantalla' + m.pantalla); if (m.meta) paso('meta' + m.pantalla);
       if (antes && antes.puntos >= m.puntos) return;
       poner('marca' + m.pantalla, { ...m, ficha });
       if (!ficha) pedirFicha();

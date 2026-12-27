@@ -2,15 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Tinscram</title>
+<title>Timscram</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="canonical" href="https://pmalave.github.io/tinscram/">
-<meta property="og:title" content="Tinscram: how far can you get?">
+<link rel="canonical" href="https://timscram.com/">
+<meta property="og:title" content="Timscram: how far can you get?">
 <meta property="og:description" content="Run, jump, slide. Everything wants you flat. Free, on phone or desktop, nothing to install.">
-<meta property="og:image" content="https://pmalave.github.io/tinscram/portada.jpg">
+<meta property="og:image" content="https://timscram.com/portada.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script>location.replace('https://pmalave.github.io/tinscram/' + location.search);</script>
-<noscript><meta http-equiv="refresh" content="0;url=https://pmalave.github.io/tinscram/"></noscript>
+<script>
+// Se lleva las marcas de este navegador (van tras la almohadilla: no salen de él) y conserva de dónde viene la visita.
+(() => {
+  const q = new URLSearchParams(location.search), h = {};
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith('huida.')) h[k.slice(6)] = localStorage.getItem(k); } catch { /* sin almacenamiento */ }
+  if (!q.has('de')) {
+    let r = ''; try { r = new URL(document.referrer).hostname; } catch { /* sin procedencia */ }
+    const s = { x: /^(t\.co|(.+\.)?(x|twitter)\.com)$/, reddit: /(^|\.)reddit\.com$/, google: /(^|\.)google\./, instagram: /(^|\.)instagram\.com$/, facebook: /(^|\.)facebook\.com$/, whatsapp: /(^|\.)whatsapp\.com$/, linkedin: /(^|\.)(linkedin\.com|lnkd\.in)$/, github: /(^|\.)github\.com$/ };
+    q.set('de', Object.keys(s).find((k) => s[k].test(r)) || 'directo');
+  }
+  location.replace('https://timscram.com/?' + q + (h.jugador ? '#m=' + encodeURIComponent(JSON.stringify(h)) : ''));
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://timscram.com/"></noscript>
 </head>
-<body><p>Huida is now <a href="https://pmalave.github.io/tinscram/">Tinscram</a>.</p></body>
+<body><p>This game is now <a href="https://timscram.com/">Timscram</a>.</p></body>
 </html>

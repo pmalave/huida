@@ -1,3 +1,3 @@
-# Huida is now Tinscram
+# This game is now Timscram
 
-Play it at https://pmalave.github.io/tinscram/
+Play it at https://timscram.com
